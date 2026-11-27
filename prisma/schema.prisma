@@ -1,0 +1,74 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Competition {
+  id        String     @id @default(cuid())
+  name      String
+  phase     String?
+  matchdays Matchday[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Matchday {
+  id            String      @id @default(cuid())
+  competitionId String
+  competition   Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  number        Int
+  days          Day[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@unique([competitionId, number])
+}
+
+model Day {
+  id         String            @id @default(cuid())
+  matchdayId String
+  matchday   Matchday          @relation(fields: [matchdayId], references: [id], onDelete: Cascade)
+  dayNumber  Int
+  title      String?
+  date       DateTime
+  windows    MultiviewWindow[]
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  @@unique([matchdayId, dayNumber])
+}
+
+model MultiviewWindow {
+  id              String   @id @default(cuid())
+  dayId           String
+  day             Day      @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  region          String
+  startTime       String?
+  endTime         String?
+  multiviewOutput String?
+  noMultiview     Boolean  @default(false)
+  boxes           Box[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([dayId, region, multiviewOutput])
+}
+
+model Box {
+  id        String          @id @default(cuid())
+  windowId  String
+  window    MultiviewWindow @relation(fields: [windowId], references: [id], onDelete: Cascade)
+  boxNumber Int
+  source    String?
+  game      String?
+  inflowId  String?
+  mobiiId   String?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@unique([windowId, boxNumber])
+}

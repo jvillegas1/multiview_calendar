@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html class="no-js"> <!--<![endif]-->
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Home | R&C Apps</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/jpg" href="favicon.ico"/>
+  <!-- bootstrap.min css -->
+   <link rel="stylesheet" href="assets/plugins/bootstrap.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Media Queries -->
+  <link rel="stylesheet" href="assets/plugins/media-queries.css">
+
+  <script src="assets/plugins/modernizr.js"></script>
+
+  <style>
+    .featured-items {
+      padding-top: 160px;
+      padding-bottom: 80px;
+    }
+    .apps-grid .product-item {
+      margin: 15px 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .apps-grid .product-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      position: relative;
+      min-height: unset;
+    }
+    .apps-grid .product-thumb a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .apps-grid .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .apps-grid .content {
+      flex-shrink: 0;
+    }
+    .apps-grid-top {
+      margin-bottom: 20px;
+    }
+    .apps-grid-bottom {
+      display: flex;
+      justify-content: center;
+    }
+    .apps-grid-bottom .app-card-slot {
+      width: 100%;
+      max-width: calc(50% - 15px);
+    }
+    @media (max-width: 991px) {
+      .featured-items {
+        padding-top: 120px;
+      }
+      .apps-grid-bottom .app-card-slot {
+        max-width: 100%;
+      }
+    }
+  </style>
+
+</head>
+
+<body id="body">
+  <header class="navigation navbar navbar-fixed-top">
+   <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand logo" >
+          <img src="images/BANNER_REDINESs.png" alt="readiness & capacity -logo" title="Welcome to Readiness & Capacity Apps"> </a>
+       
+      </div>
+
+      <!-- <nav class="collapse navbar-collapse navbar-right">
+      <ul id="nav" class="nav navbar-nav menu">
+          <li class="current"><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Blog <span class="caret"></span></a>
+            <ul class="dropdown-menu">
+              <li><a href="blog-full-width.html">Full Width</a></li>
+              <li><a href="blog-grid.html">Grid</a></li>
+              <li><a href="blog-left-sidebar.html">Left Sidebar</a></li>
+              <li><a href="blog-right-sidebar.html">Right Sidebar</a></li>
+              <li><a href="blog-single.html">Blog Post</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Account <span class="caret"></span></a>
+            <ul class="dropdown-menu">
+              <li><a href="cart.html">Cart</a></li>
+              <li><a href="empty-cart.html">Empty Cart</a></li>
+              <li><a href="checkout.html">Checkout</a></li>
+              <li><a href="purchase-confirmation.html">Purchase Confirmation</a></li>
+              <li><a href="login.html">Login</a></li>
+              <li><a href="signup.html">Signup</a></li>
+              <li><a href="forget-password.html">Forget Password</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div> -->
+  </header>
+  
+<section class="featured-items section">
+	<div class="container">
+	 	<!--<div class="row">
+			<div class="col-md-12">
+				<div class="section-title">
+					<h2>Welcome To <span>Readiness & Capacity Apps</span></h2>
+				</div>
+			</div>
+		</div>-->
+		<div class="apps-grid">
+			<div class="row apps-grid-top">
+				<div class="col-md-6">
+					<div class="product-item">
+						<div class="product-thumb">
+							<a href="airdesc.html">
+								<img class="img-responsive" src="images/buildeing1.jpg" alt="Airtable Description Editor" title="Airtable external Description Editor">
+							</a>
+						</div>
+						<div class="content">
+							<h4><a href="airdesc.html">AIRDESC</a></h4>
+							<p>Airtable Description Craftsmanship</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="product-item">
+						<div class="product-thumb">
+							<a href="multiview/index.html">
+								<img class="img-responsive" src="images/buildeing1.jpg" alt="Multiview Calendar" title="Multiview Schedule">
+							</a>
+						</div>
+						<div class="content">
+							<h4><a href="multiview/index.html">MULTIVIEW</a></h4>
+							<p>Broadcast Multiview Schedule</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row apps-grid-bottom">
+				<div class="col-md-6 app-card-slot">
+					<div class="product-item">
+						<div class="product-thumb">
+							<a href="MEC.html">
+								<img class="img-responsive" src="images/Axag-landscape.jpg" alt="Avails XML Generator" title="Avails XML Generator">
+							</a>
+						</div>
+						<div class="content">
+							<h4><a href="MEC.html">AXAG</a></h4>
+							<p>Amazon XML Avails Generator</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+
+
+    <!-- end Footer Area
+    ========================================== -->
+    
+
+    <!-- 
+    Essential Scripts
+    =====================================-->
+    
+    <!-- Main jQuery -->
+    <script src="assets/plugins/jquery-3.1.1.js"></script>
+    <!-- Bootstrap 3.1 -->
+    <script src="assets/plugins/bootstrap.min.js"></script>
+    <!-- Parallax -->
+    <!-- <script src="plugins/jquery.parallax-1.1.3.js"></script> -->
+    <!-- lightbox
+    <script src="plugins/lightbox.min.js"></script> -->
+    <!-- Owl Carousel
+    <script src="plugins/owl.carousel.min.js"></script> -->
+    <!-- Portfolio Filtering 
+    <script src="plugins/jquery.mixitup.js"></script>-->
+    <!-- Smooth Scroll js 
+    <script src="plugins/smooth-scroll.min.js"></script>-->
+    
+    <!-- <script src="plugins/jquery.vide.min.js"></script> -->
+    <!-- Custom js -->
+    <!--<script src="js/script.js"></script> -->
+
+  </body>
+  </html>

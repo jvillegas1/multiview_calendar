@@ -1,0 +1,398 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+	<title>Amazon XML Avails Generator</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="icon" type="image/jpg" href="favicon.ico" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Belanosima:wght@400;600;700&family=Bree+Serif&family=Gabriela&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+	<!-- Header -->
+	<header id="header">
+		<!--	<nav class="left">
+				<a href="#menu"><span>Menu</span></a>
+			</nav> -->
+		<a href="index.html"><img src="images/BANNER_REDINESs.png" style="width: 230px; margin-top: 20px; float: left; margin-left: 30px; position: relative" alt="readiness & capacity -logo" title="HOME R&C Apps"> </a>
+		<a href="" class="logo">AXAG </a>
+		<nav class="right">
+			<a href="MMC.html" class="button alt">MMC XML</a>
+		</nav>
+	</header>
+
+	<!-- Banner -->
+	<section id="banner">
+		<div class="content">
+			<div class="box2">
+				<h3 class="heading">FULL MEC XML Generator</h3>
+				<!--<div class="header-text">
+					Amazon XML Avails Generator
+				</div>-->
+				<div id="formContainer">
+					<!-- Elementos del formulario se mostraran dinamicamente aqui dentro -->
+				</div>
+				<ul class="actions">
+					<li><button id="saveButton" class="button scrolly">CREATE XML</button></li>
+
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<!-- One -->
+	<section id="one" class="wrapper">
+		<div class="inner flex flex-3">
+			<div class="flex-item left">
+				<div></div>
+				<div></div>
+			</div>
+			<div class="flex-item image fit round">
+				<img src="images/warnerlogo2-pixel.jpg" alt="" />
+			</div>
+			<div class="flex-item right">
+				<div></div>
+				<div></div>
+			</div>
+		</div>
+		<div class="inn">
+			<div class="title-unit">
+				<h3>Readiness & Capacity LATAM</h3>
+			</div>
+		</div>
+	</section>
+
+	<div class="copyright">
+		Owned by: <a href="https://wbd.com/">Warner Bros. Discovery</a>.
+	</div>
+
+	<!-- Scripts -->
+	<script src="https://cdn.jsdelivr.net/npm/frigus02-vkbeautify@1.0.1/vkbeautify.min.js" type="text/javascript"></script>
+
+	<script type="text/javascript">
+		// Function to create the form and add form elements dynamically
+		function buildForm() {
+			const formContainer = document.getElementById('formContainer');
+			const form = document.createElement('form');
+			const idiomas = ['es-MX', 'pt-BR', 'en-US', 'es-CO'];
+			const cod_paise = ['es-mx', 'pt-br', 'en-us', 'es-co'];
+			const paises = ['MX', 'BR', 'US', 'CO'];
+			const land = ['MX', 'BR', 'US', 'CO'];
+			const evento = ['Lucha Libre', 'Football', 'Awards', 'E-Sports','Basketball'];
+
+			// Crea an input field for the user's name
+			const nameInput = createInput('text', 'name', 'Enter Asset Name', 'imput-title');
+			form.appendChild(nameInput);
+
+			const titleInput = createInput('text', 'title', 'Enter Event Title', 'imput-title');
+			form.appendChild(titleInput);
+
+			const descriptionInput = createInput('text', 'description', 'Enter Asset Description', 'custom-input');
+			form.appendChild(descriptionInput);
+
+			// Crea dropdown select for the user's language
+			//const idiomasSelect = createSelect('lenguage', idiomas, 'custom-selection');
+			//form.appendChild(idiomasSelect);
+
+			const genreSelect = createSelect('evento', evento, 'custom-selection');
+			form.appendChild(genreSelect);
+
+			const paisSelect = createSelect('pais', paises, 'custom-selection');
+			form.appendChild(paisSelect);
+
+			//const yearInput = createInput('number', 'year', 'Asset year', 'custom-input');
+			// form.appendChild(yearInput);
+
+			const datePickerInput = createInput('date', 'dateChooser', 'custom-input');
+			form.appendChild(datePickerInput);
+			formContainer.appendChild(form);
+		}
+
+		// Function to create an input element
+		function createInput(type, name, placeholder, className) {
+			const input = document.createElement('input');
+			input.type = type;
+			input.name = name;
+			input.placeholder = placeholder;
+			input.className = className;
+			return input;
+		}
+
+		function createInput(type, name, placeholder, className) {
+			const input = document.createElement('input');
+			input.type = type;
+			input.name = name;
+			input.placeholder = placeholder;
+			input.className = className;
+			return input;
+		}
+
+		function createInput(type, name, placeholder, className) {
+			const input = document.createElement('input');
+			input.type = type;
+			input.name = name;
+			input.placeholder = placeholder;
+			input.className = className;
+			return input;
+		}
+
+		// Function to create a select element with options
+		function createSelect(name, optionsArray, className) {
+			const select = document.createElement('select');
+			select.name = name;
+			select.className = className;
+
+			for (const optionValue of optionsArray) {
+				const option = document.createElement('option');
+				option.value = optionValue;
+				option.textContent = optionValue;
+				select.appendChild(option);
+			}
+
+			return select;
+		}
+
+		// Function to create a button element
+		function createButton(type, text) {
+			const button = document.createElement('button');
+			button.type = type;
+			button.textContent = text;
+			return button;
+		}
+
+		// Function to get the Ratings
+		function getRating(formData, localization) {
+			let rating, genre, subgenre;
+			let xmlData = '<md:RatingSet>';
+			switch (formData.get('pais')) {
+				case 'MX':
+					if (formData.get('evento') == "Lucha Libre") {
+						xmlData += '<md:Rating>';
+						xmlData += '<md:Region>';
+						xmlData += `<md:country>${localization['land']}</md:country>`;
+						xmlData += '</md:Region>';
+						xmlData += `<md:System>${localization['ratings']}</md:System>`;
+						xmlData += '<md:Value>B</md:Value>';
+						xmlData += '</md:Rating>';
+						genre = "av_genre_sports";
+						subgenre = "av_subgenre_sports";
+					} else if (formData.get('evento') == "Awards") {
+						xmlData += '<md:Rating>';
+						xmlData += '<md:Region>';
+						xmlData += `<md:country>${localization['land']}</md:country>`;
+						xmlData += '</md:Region>';
+						xmlData += `<md:System>${localization['ratings']}</md:System>`;
+						xmlData += '<md:Value>B</md:Value>';
+						xmlData += '</md:Rating>';
+						genre = "av_genre_special_interest";
+						subgenre = "";
+					} else { // Football
+						xmlData += '<md:Rating>';
+						xmlData += '<md:Region>';
+						xmlData += `<md:country>${localization['land']}</md:country>`;
+						xmlData += '</md:Region>';
+						xmlData += `<md:System>${localization['ratings']}</md:System>`;
+						xmlData += '<md:Value>A</md:Value>';
+						xmlData += '</md:Rating>';
+						genre = "av_genre_sports";
+						subgenre = "av_subgenre_sports_football_soccer";
+					}
+					break;
+				case 'BR':
+					if (formData.get('evento') == "Awards") {
+						xmlData += '<md:Rating>';
+						xmlData += '<md:Region>';
+						xmlData += `<md:country>${localization['land']}</md:country>`;
+						xmlData += '</md:Region>';
+						xmlData += `<md:System>${localization['ratings']}</md:System>`;
+						xmlData += '<md:Value>12</md:Value>';
+						xmlData += '</md:Rating>';
+						genre = "av_genre_special_interest";
+						subgenre = "";
+					} else if (formData.get('evento') == 'Football') {
+						xmlData += '<md:NotRated>true</md:NotRated>';
+						genre = "av_genre_sports";
+						subgenre = "av_subgenre_sports_football_soccer";
+					} else { // Lucha Libre
+						xmlData += '<md:NotRated>true</md:NotRated>';
+						genre = "av_genre_sports";
+						subgenre = "av_subgenre_sports";
+					}
+					break;
+				case 'CO':
+					if (formData.get('evento') == "Lucha Libre") {
+						xmlData += '<md:Rating>';
+						xmlData += '<md:Region>';
+						xmlData += `<md:country>${localization['land']}</md:country>`;
+						xmlData += '</md:Region>';
+						xmlData += `<md:System>${localization['ratings']}</md:System>`;
+						xmlData += '<md:Value>12</md:Value>';
+						xmlData += '</md:Rating>';
+						genre = "av_genre_sports";
+						subgenre = "av_subgenre_sports";
+					} else if (formData.get('evento') == "Awards") {
+						xmlData += '<md:Rating>';
+						xmlData += '<md:Region>';
+						xmlData += `<md:country>${localization['land']}</md:country>`;
+						xmlData += '</md:Region>';
+						xmlData += `<md:System>${localization['ratings']}</md:System>`;
+						xmlData += '<md:Value>12</md:Value>';
+						xmlData += '</md:Rating>';
+						genre = "av_genre_special_interest";
+						subgenre = "";
+                                        } else if (formData.get('evento') == "Basketball") {
+                                                xmlData += '<md:Rating>';
+                                                xmlData += '<md:Region>';
+                                                xmlData += `<md:country>${localization['land']}</md:country>`;
+                                                xmlData += '</md:Region>';
+                                                xmlData += `<md:System>${localization['ratings']}</md:System>`;
+                                                xmlData += '<md:Value>T</md:Value>';
+                                                xmlData += '</md:Rating>';
+                                                genre = "av_genre_sports";
+                                                subgenre = "";
+					} else { // Football
+						xmlData += '<md:Rating>';
+						xmlData += '<md:Region>';
+						xmlData += `<md:country>${localization['land']}</md:country>`;
+						xmlData += '</md:Region>';
+						xmlData += `<md:System>${localization['ratings']}</md:System>`;
+						xmlData += '<md:Value>T</md:Value>';
+						xmlData += '</md:Rating>';
+						genre = "av_genre_sports";
+						subgenre = "av_subgenre_sports_football_soccer";
+					}
+					break;
+			}
+			xmlData += '</md:RatingSet>';
+			return { 'genre': genre, 'ratings': xmlData };
+		}
+
+		// Function to save the form data as XML
+		function saveFormAsXML() {
+			//createMECXML();
+			createMMCXML();
+		}
+
+		function createMMCXML() {
+			const formData = new FormData(document.querySelector('form'));
+			localization = getLanguage(formData.get('pais'));
+			rating_vars = getRating(formData, localization);
+			year = new Date(Date.parse(formData.get('dateChooser'))).getFullYear();
+
+			let xmlData = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+			xmlData += '<mdmec:CoreMetadata xmlns:mdmec="http://www.movielabs.com/schema/mdmec/v2.9" xmlns:md="http://www.movielabs.com/schema/md/v2.9/md" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.movielabs.com/schema/mdmec/v2.9 ../mdmec-v2.9.xsd">';
+			xmlData += `<mdmec:Basic ContentID="md:cid:org:discoveryglobal:${formData.get('name')}">`;
+			xmlData += `<md:LocalizedInfo language="${localization['language']}" default="true">`;
+			xmlData += `<md:TitleDisplayUnlimited>${formData.get('title')}</md:TitleDisplayUnlimited>`;
+			xmlData += '<md:TitleSort/>';
+			xmlData += `<md:ArtReference resolution="2250x3000" purpose="boxart">mss_amazon_pvc_image_box_art_co_${formData.get('name')}.jpg</md:ArtReference>`;
+			xmlData += `<md:ArtReference resolution="3840x2160" purpose="cover">mss_amazon_pvc_image_cover_art_co_${formData.get('name')}.jpg</md:ArtReference>`;
+			xmlData += `<md:ArtReference resolution="3840x2160" purpose="hero">mss_amazon_pvc_image_hero_art_co_${formData.get('name')}.jpg</md:ArtReference>`;
+			xmlData += '<md:Summary190/>';
+			xmlData += `<md:Summary400>${formData.get('description')}</md:Summary400>`;
+			xmlData += `<md:Genre id="${rating_vars['genre']}"/>`;
+			xmlData += '</md:LocalizedInfo>';
+			xmlData += `<md:ReleaseYear>${year}</md:ReleaseYear>`;
+			xmlData += `<md:ReleaseDate>${formData.get('dateChooser')}</md:ReleaseDate>`;
+			xmlData += '<md:ReleaseHistory>';
+			xmlData += '<md:ReleaseType>Theatrical</md:ReleaseType>';
+			xmlData += '<md:DistrTerritory>';
+			xmlData += `<md:country>${localization['land']}</md:country>`;
+			xmlData += '</md:DistrTerritory>';
+			xmlData += `<md:Date>${formData.get('dateChooser')}</md:Date>`;
+			xmlData += '</md:ReleaseHistory>';
+			xmlData += '<md:WorkType>movie</md:WorkType>';
+			xmlData += '<md:AltIdentifier>';
+			xmlData += '<md:Namespace>ORG</md:Namespace>';
+			xmlData += `<md:Identifier>${formData.get('name')}</md:Identifier>`;
+			xmlData += '</md:AltIdentifier>';
+			xmlData += rating_vars['ratings'];
+			xmlData += '<md:People>';
+			xmlData += '<md:Job>';
+			xmlData += '<md:JobFunction>Director</md:JobFunction>';
+			xmlData += '<md:BillingBlockOrder>1</md:BillingBlockOrder>';
+			xmlData += '</md:Job>';
+			xmlData += '<md:Name>';
+			xmlData += `<md:DisplayName language="${localization['language']}">Live Sports</md:DisplayName>`;
+			xmlData += '</md:Name>';
+			xmlData += '</md:People>';
+			xmlData += `<md:OriginalLanguage>${localization['language']}</md:OriginalLanguage>`;
+			xmlData += '<md:AssociatedOrg organizationID="discoveryglobal" role="licensor"/>';
+			xmlData += '</mdmec:Basic>';
+			xmlData += '<mdmec:CompanyDisplayCredit>';
+			xmlData += `<md:DisplayString language="${localization['language']}">Warner Bros, DC</md:DisplayString>`;
+			xmlData += '</mdmec:CompanyDisplayCredit>';
+			xmlData += '</mdmec:CoreMetadata>';
+
+			const formattedXML = vkbeautify.xml(xmlData);
+
+			// Save the XML file
+			// 03/11/25 Add mss_amazon_pvc_mec_co_
+
+			const filename = `mss_amazon_pvc_mec_co_${formData.get('name')}.xml`;
+			const blob = new Blob([formattedXML], { type: 'text/xml' });
+
+			if (window.navigator.msSaveOrOpenBlob) {
+				// For Internet Explorer
+				window.navigator.msSaveOrOpenBlob(blob, filename);
+			} else {
+				// For modern browsers
+				const link = document.createElement('a');
+				link.href = URL.createObjectURL(blob);
+				link.download = filename;
+				link.click();
+				URL.revokeObjectURL(link.href);
+			}
+		}
+
+
+		// Attach event listener to the "Save Form as XML" button
+		document.getElementById('saveButton').addEventListener('click', saveFormAsXML);
+
+		// Call the function to build the form on page load
+		buildForm();
+
+		function getLanguage(pais) {
+			let language, country, land, ratings;
+			switch (pais) {
+				case 'MX':
+					language = "es-MX";
+					country = "es-mx";
+					land = "MX";
+					ratings = "RTC";
+					break;
+				case 'BR':
+					language = "pt-BR";
+					country = "pt-br";
+					land = "BR";
+					ratings = "DJCTQ";
+					break;
+				case 'US':
+					language = "en-US";
+					country = "en-us";
+					land = "US";
+					ratings = "USRATING";
+					break;
+				case 'CO':
+					language = "es-CO";
+					country = "es-co";
+					land = "CO";
+					ratings = "MOC";
+					break;
+			}
+			return { 'country': country, 'language': language, 'land': land, 'ratings': ratings };
+		}
+	</script>
+	<script src="assets/js/jquery.min.js" type="text/javascript"></script>
+	<script src="assets/js/jquery.scrolly.min.js" type="text/javascript"></script>
+	<script src="assets/js/skel.min.js" type="text/javascript"></script>
+	<script src="assets/js/util.js" type="text/javascript"></script>
+	<script src="assets/js/main.js" type="text/javascript"></script>
+</body>
+
+</html>

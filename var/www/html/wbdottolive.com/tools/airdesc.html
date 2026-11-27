@@ -1,0 +1,313 @@
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>AIRDESC</title>
+
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/datatables.min.css" rel="stylesheet">
+    <link href="assets/css/main2.css" rel="stylesheet">
+
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="assets/js/datatables.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belanosima:wght@400;600;700&family=Bree+Serif&family=Gabriela&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="favicon.ico"/>
+
+    <script type="text/javascript">
+      var myToast = false;
+      var myTable = false;
+      var records = [];
+
+      $(document).ready(() => {
+        myTable = prepareTable();
+        myToast = prepareToast();
+        getData();
+      });
+
+      function prepareToast() {
+        var myToastEl = document.getElementById('myToastEl');
+        return new bootstrap.Toast(myToastEl);
+      }
+
+      // 👇 convierte la fecha a timestamp (para ordenar bien)
+      function toTimestamp(d) {
+        if (!d) return 0;
+
+        // Si viene en formato ISO o parseable por Date, listo:
+        const t = Date.parse(d);
+        if (!Number.isNaN(t)) return t;
+
+        // Fallback: "DD/MM/YYYY HH:MM" o "DD/MM/YYYY HH:MM:SS"
+        const parts = d.split(' ');
+        if (parts.length >= 1 && parts[0].includes('/')) {
+          const [dd, mm, yyyy] = parts[0].split('/');
+          const time = parts[1] || '00:00:00';
+          const iso = `${yyyy}-${mm}-${dd} ${time}`;
+          const t2 = Date.parse(iso);
+          return Number.isNaN(t2) ? 0 : t2;
+        }
+
+        return 0;
+      }
+
+      function prepareTable() {
+        return new DataTable('#myTable', {
+          columns: [
+            { title: 'Event' },
+            { title: 'Description Live | SPA' },
+            { title: 'Description Live | POR' },
+            { title: 'Description Live | ENG' },
+            { title: 'Description VOD | SPA' },
+            { title: 'Description VOD | POR' },
+            { title: 'Description VOD | ENG' },
+            { title: '' },
+            { title: 'Date', visible: false } // 👈 columna oculta para ordenar
+          ],
+          ordering: true,
+          order: [[8, 'asc']], // 👈 más nuevo arriba (cambiá a 'asc' si querés más viejo arriba)
+          data: [],
+          fnInitComplete: function() {},
+          drawCallback: function(settings) {
+            prepareTableButtons();
+          }
+        });
+      }
+
+      function getData() {
+        var localSettings = {
+          "url": "https://wbdottolive.com/tools/api_get.php",
+          "method": "GET"
+        };
+
+        $.ajax(localSettings).done((response) => {
+          var eventTypes = [];
+          records = JSON.parse(response).records;
+
+          records.forEach(r => {
+            if (r.fields["Type of Event"]) {
+              if (!eventTypes.includes(r.fields["Type of Event"])) {
+                eventTypes.push(r.fields["Type of Event"]);
+                var button = document.createElement('button');
+                button.id = r.fields["Type of Event"];
+                button.innerText = r.fields["Type of Event"];
+                button.className = 'buttonSelect';
+                $("#typesOfEvent").append(button);
+              }
+            }
+          });
+
+          $(".buttonSelect").on("click", function() {
+            fill($(this).attr("id"));
+          });
+        });
+      }
+
+      function fill(eventType) {
+        myTable.clear().draw();
+
+        var dataSet = [];
+        var eventTitles = [];
+        var currentRow = 0;
+
+        records.forEach(r => {
+          if (r.fields["Type of Event"]) {
+            if (r.fields["Type of Event"].toLowerCase() == eventType.toLowerCase()) {
+
+              // 👇 ACTUALIZADO: Cambiado Title ENG a ENG TITLE
+              if (eventTitles.includes(r.fields['ENG TITLE'])) {
+                dataSet.forEach(d => {
+                  var title_eng = $(d[0]).children()[0];
+                  // 👇 ACTUALIZADO: Cambiado Title ENG a ENG TITLE
+                  if ($(title_eng).text() == r.fields['ENG TITLE']) {
+                    if ($(d[7]).children().data('ids') == undefined) {
+                      $(d[7]).children().data('ids', r.id);
+                    } else {
+                      $(d[7]).children().data('ids', $(d[7]).children().data('ids') + ',' + r.id);
+                      console.log($(d[7]).children().data('ids'));
+                    }
+                  }
+                });
+              } else {
+                // 👇 ACTUALIZADO: Cambiado Title ENG a ENG TITLE
+                eventTitles.push(r.fields['ENG TITLE']);
+
+                var divs = [];
+                divs[0] = document.createElement('div');
+
+                var h5 = document.createElement('h5');
+                // 👇 ACTUALIZADO: Cambiado Title ENG a ENG TITLE
+                h5.innerText = r.fields['ENG TITLE'];
+                divs[0].appendChild(h5);
+
+                var dateInfo = document.createElement('p');
+                dateInfo.className = 'date';
+                dateInfo.innerText = r.fields['ET FINAL | ACTUAL START TIME'];
+                divs[0].appendChild(dateInfo);
+
+                divs[1] = document.createElement('div');
+                var textarea = document.createElement('textarea');
+                textarea.id = "Live_SPA_" + r.id;
+                textarea.innerText = (r.fields['Description LIVE | SPA'] || "");
+                textarea.maxLength = 200;
+                divs[1].appendChild(textarea);
+
+                divs[2] = document.createElement('div');
+                var textarea2 = document.createElement('textarea');
+                textarea2.id = "Live_POR_" + r.id;
+                textarea2.innerText = (r.fields['Description LIVE | POR'] || "");
+                textarea2.maxLength = 200;
+                divs[2].appendChild(textarea2);
+
+                divs[3] = document.createElement('div');
+                var textarea3 = document.createElement('textarea');
+                textarea3.id = "Live_ENG_" + r.id;
+                textarea3.innerText = (r.fields['Description LIVE | ENG'] || "");
+                textarea3.maxLength = 200;
+                divs[3].appendChild(textarea3);
+
+                divs[4] = document.createElement('div');
+                var textarea4 = document.createElement('textarea');
+                textarea4.id = "VOD_SPA_" + r.id;
+                textarea4.innerText = (r.fields['Description VOD | SPA'] || "");
+                textarea4.maxLength = 200;
+                divs[4].appendChild(textarea4);
+
+                divs[5] = document.createElement('div');
+                var textarea5 = document.createElement('textarea');
+                textarea5.id = "VOD_POR_" + r.id;
+                textarea5.innerText = (r.fields['Description VOD | POR'] || "");
+                textarea5.maxLength = 200;
+                divs[5].appendChild(textarea5);
+
+                divs[6] = document.createElement('div');
+                var textarea6 = document.createElement('textarea');
+                textarea6.id = "VOD_ENG_" + r.id;
+                textarea6.innerText = (r.fields['Description VOD | ENG'] || "");
+                textarea6.maxLength = 200;
+                divs[6].appendChild(textarea6);
+
+                divs[7] = document.createElement('div');
+                var sendButton = document.createElement('button');
+                sendButton.id = 'save_' + r.id;
+                sendButton.className = 'buttonSave';
+                sendButton.innerText = 'Save';
+                divs[7].appendChild(sendButton);
+
+                // 👇 COLUMNA OCULTA PARA ORDENAR POR FECHA
+                divs[8] = toTimestamp(r.fields['ET FINAL | ACTUAL START TIME']);
+
+                dataSet[currentRow] = divs;
+                currentRow++;
+              }
+            }
+          }
+        });
+
+        myTable.rows.add(dataSet);
+        myTable.columns.adjust().draw();
+      }
+
+      function prepareTableButtons() {
+        $(".buttonSave").off("click").on("click", function() {
+          $(this).attr('disabled','disabled');
+
+          var ids = [];
+          var id = $(this).attr('id').replace("save_", "");
+          ids[0] = id;
+
+          if ($(this).data('ids')) {
+            var str_ids = $(this).data('ids');
+            var arr_ids = str_ids.split(',');
+            arr_ids.forEach(r => ids.push(r));
+          }
+
+          if (
+            $("#Live_SPA_" + id).val().length > 150 ||
+            $("#Live_POR_" + id).val().length > 150 ||
+            $("#Live_ENG_" + id).val().length > 150 ||
+            $("#VOD_SPA_" + id).val().length > 150 ||
+            $("#VOD_POR_" + id).val().length > 150 ||
+            $("#VOD_ENG_" + id).val().length > 150
+          ) {
+            alert("Warning: Having more than 150 characters will require the user to click in a “read more“ action button to see the complete description.");
+          }
+
+          saveToAirtable(ids, {
+            "Description LIVE | SPA": $("#Live_SPA_" + id).val(),
+            "Description LIVE | POR": $("#Live_POR_" + id).val(),
+            "Description LIVE | ENG": $("#Live_ENG_" + id).val(),
+            "Description VOD | SPA": $("#VOD_SPA_" + id).val(),
+            "Description VOD | POR": $("#VOD_POR_" + id).val(),
+            "Description VOD | ENG": $("#VOD_ENG_" + id).val()
+          });
+        });
+      }
+
+      function saveToAirtable(ids, data) {
+        var localSettings = {
+          "url": "https://wbdottolive.com/tools/api_patch.php"
+        };
+
+        var recs = [];
+        localSettings.method = "POST";
+
+        ids.forEach(r => {
+          recs.push({
+            "fields": data,
+            "id": r
+          });
+        });
+
+        localSettings.data = JSON.stringify({ "records": recs });
+
+        $.ajax(localSettings).done((response) => {
+          $("#save_" + ids[0]).removeAttr('disabled');
+          myToast.show();
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <header id="header">
+      <a href="index.html" class="logo"><img src="images/Airdesc.png" class="imggo" alt="readiness & capacity -logo" title="HOME R&C Apps"></a>
+    </header>
+
+    <section id="banner">
+      <div class="content">
+        <div class="box">
+          <div class="header-text">
+            <p>Airtable Description Craftsmanship.</p>
+            <div id="typesOfEvent"></div>
+          </div>
+
+          <div id="formContainer">
+            <table id="myTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="one" class="wrapper">
+      <div class="inn">
+        <div class="title-unit">
+          <h3>Readiness & Capacity LATAM</h3>
+        </div>
+      </div>
+    </section>
+
+    <div class="copyright">
+      Owned by: <a href="https://wbd.com/">Warner Bros. Discovery</a>.
+    </div>
+
+    <div class="toast align-items-center p-3" role="alert" aria-live="assertive" aria-atomic="true" id="myToastEl">
+      <div class="d-flex">
+        <div class="toast-body">Saved!</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </body>
+</html>

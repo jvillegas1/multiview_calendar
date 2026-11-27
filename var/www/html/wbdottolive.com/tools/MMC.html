@@ -1,0 +1,321 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Amazon XML Avails Generator</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="icon" type="image/jpg" href="favicon.ico"/>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Belanosima:wght@400;600;700&family=Bree+Serif&family=Gabriela&display=swap" rel="stylesheet">
+	</head>
+	<body>
+
+		<!-- Header -->
+			<header id="header">
+			<!--	<nav class="left">
+					<a href="#menu"><span>Menu</span></a>
+				</nav> -->
+				<a href="index.html"><img src="images/BANNER_REDINESs.png" style="width: 230px; margin-top: 20px; float: left; margin-left: 30px; position: relative" alt="readiness & capacity -logo" title="HOME R&C Apps"> </a>
+				<a href="" class="logo">AXAG</a>
+				<nav class="right">
+					<a href="MEC.html" class="button alt">MEC XML</a> 
+				</nav>
+			</header>
+
+		<!-- Menu -->
+			<!--<nav id="menu">
+				<ul class="links">
+					<li><a href="index.html">Home</a></li>
+					<li><a href="MEC.html">Generic</a></li>					
+				</ul>
+				<ul class="actions vertical">
+					<li><a href="#" class="button fit">Login</a></li>
+				</ul>
+			</nav> -->
+
+		<!-- Banner -->
+			<section id="banner">
+				<div class="content">
+					<div class="box">
+						<h3 class="heading">FULL MMC XML Generator</h3>
+						<!--<div class="header-text">
+							Amazon XML Avails Generator
+						</div>-->
+						<div id="formContainer">
+						<!-- Elementos del formulario se mostraran dinamicamente aqui dentro -->
+
+							
+						</div>
+						
+						<ul class="actions">
+							<li><button id="saveButton" class="button scrolly">CREATE XML</button></li>
+							
+						</ul>					
+					</div>																				
+				</div>
+			</section>
+
+		<!-- One -->
+			<section id="one" class="wrapper">
+				<div class="inner flex flex-3">
+					<div class="flex-item left">
+						<div>
+						</div>
+						<div>
+						</div>
+					</div>
+					<div class="flex-item image fit round">
+						<img src="images/warnerlogo2-pixel.jpg" alt="" />
+					</div>
+					<div class="flex-item right">
+						<div>
+						</div>
+						<div>							
+						</div>
+					</div>
+				</div>
+
+				<div class="inn">
+					<div class="title-unit">
+						<h3>Readiness & Capacity LATAM</h3>
+					</div>
+				</div>
+			</section>
+
+	
+
+		<div class="copyright">
+			Owned by: <a href="https://wbd.com/">Warner Bros. Discovery</a>.
+		</div>
+
+		<!-- Scripts -->
+		<script src="https://cdn.jsdelivr.net/npm/frigus02-vkbeautify@1.0.1/vkbeautify.min.js"></script>
+  
+		<script>
+		  // Function to create the form and add form elements dynamically
+		  function buildForm() {
+			const formContainer = document.getElementById('formContainer');
+			const form = document.createElement('form');
+			const idiomas = ['es-MX', 'pt-BR', 'es-CO', 'en-US'];
+			const cod_paise = ['es-mx', 'pt-br', 'es-co', 'en-us'];
+			const paises = ['MX', 'BR', 'CO', 'US'];
+	  
+			// Crea an input field for the user's name
+			const nameInput = createInput('text', 'name','enter the asset title', 'imput-title');
+			form.appendChild(nameInput);
+	  
+			// Crea dropdown select for the user's language
+			//const idiomasSelect = createSelect('lenguage', idiomas, 'custom-selection');
+			//form.appendChild(idiomasSelect);
+	  
+			const paisSelect = createSelect('pais', paises, 'custom-selection');
+			form.appendChild(paisSelect);
+	  
+			formContainer.appendChild(form);
+		  }
+	  
+		  // Function to create an input element
+		  function createInput(type, name, placeholder, className) {
+			const input = document.createElement('input');
+			input.type = type;
+			input.name = name;
+			input.placeholder = placeholder;
+			input.className = className;
+			return input;
+		  }
+	  
+		  // Function to create a select element with options
+		  function createSelect(name, optionsArray, className) {
+			const select = document.createElement('select');
+			select.name = name;
+			select.className = className;
+	  
+			for (const optionValue of optionsArray) {
+			  const option = document.createElement('option');
+			  option.value = optionValue;
+			  option.textContent = optionValue;
+			  select.appendChild(option);
+			}
+	  
+			return select;
+		  }
+	  
+		  // Function to create a button element
+		  function createButton(type, text) {
+			const button = document.createElement('button');
+			button.type = type;
+			button.textContent = text;
+			return button;
+		  }
+	  
+		  // Function to save the form data as XML
+		  function saveFormAsXML() {
+			//createMECXML();
+			createMMCXML();
+		  }
+		  function createMECXML(){
+			const formData = new FormData(document.querySelector('form'));
+			localization = getLanguage(formData.get('pais'));
+	  
+			let xmlData = '<?xml version="1.0" encoding="UTF-8"?>';
+			xmlData += `<md:LocalizedInfo language="${localization['language']}" default="true">`;
+
+			const formattedXML = vkbeautify.xml(xmlData);
+		   
+			// Save the XML file
+			
+			const filename = `${formData.get('name')}-Full-MEC.xml`;
+			const blob = new Blob([formattedXML], { type: 'text/xml' });
+	  
+			if (window.navigator.msSaveOrOpenBlob) {
+			  // For Internet Explorer
+			  window.navigator.msSaveOrOpenBlob(blob, filename);
+			} else {
+			  // For modern browsers
+			  const link = document.createElement('a');
+			  link.href = URL.createObjectURL(blob);
+			  link.download = filename;
+			  link.click();
+			  URL.revokeObjectURL(link.href);
+			}
+		  }
+		  
+		  function createMMCXML(){
+			const formData = new FormData(document.querySelector('form'));
+			localization = getLanguage(formData.get('pais'));
+	  
+			let xmlData = '<?xml version="1.0" encoding="UTF-8"?>';
+			xmlData += `<manifest:MediaManifest ManifestID="md:manifestid:org:${formData.get('name')}" xmlns:md="http://www.movielabs.com/schema/md/v2.9/md" xmlns:manifest="http://www.movielabs.com/schema/manifest/v1.10/manifest">`;
+			xmlData += '<manifest:Compatibility>';
+			xmlData += '<manifest:SpecVersion>1.5</manifest:SpecVersion>';
+			xmlData += '<manifest:Profile>MMC-1</manifest:Profile>';
+			xmlData += '</manifest:Compatibility>';
+			xmlData += '<manifest:Inventory>';
+			  xmlData += `<manifest:Audio AudioTrackID="md:audtrackid:org:discoveryglobal:${formData.get('name')}:main.audio.${localization['country']}.primary">`;
+				xmlData += '<md:Type>primary</md:Type>';
+				xmlData += `<md:Language>${localization['language']}</md:Language>`;
+				xmlData += '<manifest:ContainerReference>';
+				  xmlData += `<manifest:ContainerLocation>${formData.get('name')}.mp4</manifest:ContainerLocation>`;
+				xmlData += '</manifest:ContainerReference>'; 
+			xmlData += '</manifest:Audio>';
+			xmlData += `<manifest:Video VideoTrackID="md:vidtrackid:org:discoveryglobal:${formData.get('name')}:main.video">`;
+			  xmlData += '<md:Type>primary</md:Type>';
+				xmlData += '<md:Encoding>';
+				  xmlData += '<md:Codec>H264</md:Codec>';
+				  xmlData += '<md:ActualLength>PT7485H560M</md:ActualLength>';
+				xmlData += '</md:Encoding>';
+			xmlData += '<md:Picture>';
+//				xmlData += '<md:AspectRatio>16:9</md:AspectRatio>';
+				xmlData += '<md:WidthPixels>1920</md:WidthPixels>';
+				xmlData += '<md:HeightPixels>1080</md:HeightPixels>';
+				xmlData += '<md:ActiveWidthPixels>1920</md:ActiveWidthPixels>';
+				xmlData += '<md:ActiveHeightPixels>1080</md:ActiveHeightPixels>';
+				xmlData += '<md:FrameRate multiplier="1000/1001">30</md:FrameRate>';
+				xmlData += '<md:Progressive>true</md:Progressive>';
+			xmlData += '</md:Picture>';
+			  xmlData += '<manifest:ContainerReference>';
+				xmlData += `<manifest:ContainerLocation>${formData.get('name')}.mp4</manifest:ContainerLocation>`;
+			  xmlData += '</manifest:ContainerReference>';
+			xmlData += '</manifest:Video>';
+			xmlData += `<manifest:Subtitle SubtitleTrackID="md:subtrackid:org:discoveryglobal:${formData.get('name')}:main.subtitle.${localization['country']}.sdh">`;
+			  xmlData += '<md:Type>SDH</md:Type>';
+			  xmlData += '<md:FormatType>SMPTE 2052-1 Timed Text</md:FormatType>';
+			  xmlData += `<md:Language>${localization['language']}</md:Language>`;
+			  xmlData += '<md:Encoding>';
+				xmlData += '<md:FrameRate multiplier="1000/1001">30</md:FrameRate>';
+			  xmlData += '</md:Encoding>';
+			  xmlData += '<manifest:ContainerReference>';
+				  xmlData += `<manifest:ContainerLocation>${formData.get('name')}.xml</manifest:ContainerLocation>`;
+			  xmlData += '</manifest:ContainerReference>';
+			xmlData += '</manifest:Subtitle>';
+			xmlData += '</manifest:Inventory>';
+			xmlData += '<manifest:Presentations>';
+			  xmlData += `<manifest:Presentation PresentationID="md:presentationid:org:discoveryglobal:${formData.get('name')}:main">`;
+				xmlData += '<manifest:TrackMetadata>';
+					xmlData += '<manifest:TrackSelectionNumber>0</manifest:TrackSelectionNumber>'
+					xmlData += '<manifest:VideoTrackReference>';
+					  xmlData += `<manifest:VideoTrackID>md:vidtrackid:org:discoveryglobal:${formData.get('name')}:main.video</manifest:VideoTrackID>`;
+					xmlData += '</manifest:VideoTrackReference>';
+					xmlData += '<manifest:AudioTrackReference>';
+					  xmlData += `<manifest:AudioTrackID>md:audtrackid:org:discoveryglobal:${formData.get('name')}:main.audio.${localization['country']}.primary</manifest:AudioTrackID>`;
+					xmlData += '</manifest:AudioTrackReference>';
+				xmlData += '</manifest:TrackMetadata>';
+			  xmlData += '</manifest:Presentation>';
+			xmlData += '</manifest:Presentations>';
+			xmlData += '<manifest:Experiences>';
+			  xmlData += `<manifest:Experience ExperienceID="md:experienceid:org:discoveryglobal:${formData.get('name')}:1" version="1">`;
+				xmlData += `<manifest:ContentID>md:cid:org:discoveryglobal:${formData.get('name')}</manifest:ContentID>`;
+				xmlData += `<manifest:Audiovisual ContentID="md:cid:org:discoveryglobal:${formData.get('name')}">`;
+				  xmlData += '<manifest:Type>Main</manifest:Type>';
+				  xmlData += `<manifest:PresentationID>md:presentationid:org:discoveryglobal:${formData.get('name')}:main</manifest:PresentationID>`;
+				xmlData += '</manifest:Audiovisual>';  
+			  xmlData += '</manifest:Experience>';
+			xmlData += '</manifest:Experiences>';
+			xmlData += '<manifest:ALIDExperienceMaps>';
+			  xmlData += '<manifest:ALIDExperienceMap>'; 
+				xmlData += `<manifest:ALID>md:alid:org:discoveryglobal:${formData.get('name')}</manifest:ALID>`;
+				xmlData += `<manifest:ExperienceID>md:experienceid:org:discoveryglobal:${formData.get('name')}:1</manifest:ExperienceID>`;
+			  xmlData += '</manifest:ALIDExperienceMap>'; 
+			xmlData += '</manifest:ALIDExperienceMaps>'; 
+			xmlData += '</manifest:MediaManifest>';
+			
+			const formattedXML = vkbeautify.xml(xmlData);
+		   
+			// Save the XML file
+                        // 03/11/25 Add mss_amazon_pvc_mec_co_
+
+			const filename = `mss_amazon_pvc_mmc_co_${formData.get('name')}.xml`;
+			const blob = new Blob([formattedXML], { type: 'text/xml' });
+	  
+			if (window.navigator.msSaveOrOpenBlob) {
+			  // For Internet Explorer
+			  window.navigator.msSaveOrOpenBlob(blob, filename);
+			} else {
+			  // For modern browsers
+			  const link = document.createElement('a');
+			  link.href = URL.createObjectURL(blob);
+			  link.download = filename;
+			  link.click();
+			  URL.revokeObjectURL(link.href);
+			}
+		  }
+	  
+	  
+		  // Attach event listener to the "Save Form as XML" button
+		  document.getElementById('saveButton').addEventListener('click', saveFormAsXML);
+	  
+		  // Call the function to build the form on page load
+		  buildForm();
+
+		  function getLanguage(pais){
+			switch(pais){
+				case 'MX':
+					language = "es-MX";
+					country = "es-mx";
+					break;
+				case 'BR':
+					language = "pt-BR";
+					country = "pt-br";
+					break;
+				case 'CO':
+					language = "es-CO";
+					country = "es-co";
+					break;	
+				case 'US':
+					language = "en-US";
+					country = "en-us";
+					break;
+			}
+			return {'country': country, 'language':language};
+		  }
+		</script>
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/skel.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

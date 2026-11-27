@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist/
+*.db
+.DS_Store
+.env
+.env.local
+var/www/html/wbdottolive.com/tools/config.airtable.php
+*_BKP*
+*.html.save
